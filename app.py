@@ -66,6 +66,12 @@ def health_check():
     }
 
 
+# Endpoint ultra-simple para keep-alive (responde inmediatamente, sin inicializar Firebase)
+@app.get("/ping")
+def ping():
+    return {"status": "ok", "service": "elecciones-api"}
+
+
 # Para ejecutar localmente o en Render
 if __name__ == "__main__":
     import uvicorn
